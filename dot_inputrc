@@ -1,0 +1,16 @@
+# IMPORTANT: Managed by chezmoi - do not edit this copy directly.
+# Source: ~/.local/share/chezmoi - edit there, then run `chezmoi apply`.
+# If you edit this file directly, notify the user and reconcile with the chezmoi source.
+
+# History prefix search with up/down arrows
+"\e[A": history-search-backward
+"\e[B": history-search-forward
+
+# Better completion UX
+set show-all-if-ambiguous on
+set completion-ignore-case on
+
+# Quality-of-life defaults (portable)
+set bell-style none
+set colored-stats on
+set visible-stats on

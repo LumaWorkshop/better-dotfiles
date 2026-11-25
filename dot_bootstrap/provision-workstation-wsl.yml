@@ -1,0 +1,139 @@
+---
+# IMPORTANT: Managed by chezmoi - do not edit this copy directly.
+# Source: ~/.local/share/chezmoi - edit there, then run `chezmoi apply`.
+# If you edit this file directly, notify the user and reconcile with the chezmoi source.
+
+- name: Workstation setup (WSL)
+  hosts: localhost
+  connection: local
+  gather_facts: true
+
+  tasks:
+    - name: Get my user
+      ansible.builtin.set_fact:
+        remote_regular_user: "{{ ansible_facts['env'].get('SUDO_USER') or ansible_facts['user_id'] }}"
+
+    # ------------------------------------------------------------------------
+    # Install packages
+    # ------------------------------------------------------------------------
+
+    - name: Add GitHub CLI apt key
+      become: true
+      ansible.builtin.get_url:
+        url: https://cli.github.com/packages/githubcli-archive-keyring.gpg
+        dest: /usr/share/keyrings/githubcli-archive-keyring.gpg
+        mode: "0644"
+
+    # apt names architectures differently from Ansible (amd64 vs x86_64,
+    # arm64 vs aarch64). With arch=x86_64 apt silently skips the repo and gh
+    # comes from Ubuntu's older package instead, so ask dpkg.
+    - name: Get Debian architecture
+      ansible.builtin.command: dpkg --print-architecture
+      register: deb_arch
+      changed_when: false
+
+    # Machines provisioned before this fix have a dead arch=x86_64 line.
+    - name: Remove GitHub CLI apt line with wrong architecture
+      become: true
+      ansible.builtin.lineinfile:
+        path: /etc/apt/sources.list.d/github-cli.list
+        regexp: 'arch=(?!{{ deb_arch.stdout }}\b)'
+        state: absent
+      failed_when: false
+
+    - name: Add GitHub CLI apt repository
+      become: true
+      ansible.builtin.apt_repository:
+        repo: "deb [arch={{ deb_arch.stdout }} signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main"
+        state: present
+        filename: github-cli
+
+    # smallstep CLI (`step`) isn't in Ubuntu's repos; use Smallstep's own.
+    # The key is ASCII-armored, hence .asc.
+    - name: Add Smallstep apt key
+      become: true
+      ansible.builtin.get_url:
+        url: https://packages.smallstep.com/keys/apt/repo-signing-key.gpg
+        dest: /etc/apt/keyrings/smallstep.asc
+        mode: "0644"
+
+    - name: Add Smallstep apt repository
+      become: true
+      ansible.builtin.apt_repository:
+        repo: "deb [signed-by=/etc/apt/keyrings/smallstep.asc] https://packages.smallstep.com/stable/debian debs main"
+        state: present
+        filename: smallstep
+
+    - name: Install packages
+      become: true
+      ansible.builtin.apt:
+        name:
+          - fontconfig
+          # Fallback font for symbols JetBrains Mono Nerd Font lacks (Claude
+          # Code's ⏺ ⎿ ⏵ ✻, the kitty tab icons' ⏸). WSL ships almost no
+          # fonts, so without it kitty draws empty boxes. Monochrome, unlike
+          # Noto Color Emoji, so the symbols stay text-like.
+          - fonts-symbola
+          - git
+          - gh
+          - htop
+          - jq
+          # kitty has no Windows build; it runs from WSL as a normal Windows
+          # window via WSLg (Windows 11) and gets a Start menu entry.
+          - kitty
+          - tmux
+          - step-cli  # smallstep; installs the `step` binary
+          - vim
+          - unzip
+          # xdg-open, which kitty uses for links; with no Linux desktop it falls
+          # back to $BROWSER (wsl-open-url, set in dot_shellrc).
+          - xdg-utils
+        state: present
+        update_cache: true
+
+    # ------------------------------------------------------------------------
+    # Install fonts
+    # ------------------------------------------------------------------------
+    # kitty runs inside WSL, so it needs the font in Linux; the Windows-side
+    # install in provision-workstation-windows.ps1 is not visible to it.
+
+    - name: Ensure fonts directory
+      ansible.builtin.file:
+        path: "{{ ansible_facts['env']['HOME'] }}/.fonts"
+        state: directory
+        mode: "0755"
+
+    # find (not `ls` + ignore_errors) so a missing font is a normal result,
+    # not a red error on every fresh machine.
+    - name: Check if Jetbrains Mono exists
+      ansible.builtin.find:
+        paths: "{{ ansible_facts['env']['HOME'] }}/.fonts"
+        patterns: "JetBrainsMonoNerd*FontMono*"
+      register: jetbrains_mono
+
+    - name: Download Jetbrains Mono
+      when: jetbrains_mono.matched == 0
+      ansible.builtin.unarchive:
+        src: https://github.com/ryanoasis/nerd-fonts/releases/download/v3.1.1/JetBrainsMono.zip
+        dest: "{{ ansible_facts['env']['HOME'] }}/.fonts/"
+        remote_src: true
+        mode: "0644"
+
+    - name: Refresh font cache
+      when: jetbrains_mono.matched == 0
+      ansible.builtin.command: "fc-cache -f {{ ansible_facts['env']['HOME'] }}/.fonts"
+      changed_when: true
+
+    # ------------------------------------------------------------------------
+    # Install Claude Code
+    # ------------------------------------------------------------------------
+
+    - name: Check if Claude Code is installed
+      ansible.builtin.command: which claude
+      register: claude_installed
+      ignore_errors: true
+      changed_when: false
+
+    - name: Install Claude Code
+      ansible.builtin.shell: curl -fsSL https://claude.ai/install.sh | bash
+      when: claude_installed is failed
