@@ -129,6 +129,7 @@
     "skill-creator@claude-plugins-official": true
   },
   "tui": "fullscreen",
+  "autoMemoryEnabled": false,
   "skipDangerousModePermissionPrompt": true,
   "theme": "auto",
   "remoteControlAtStartup": false,
