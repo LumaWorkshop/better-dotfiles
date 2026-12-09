@@ -1,0 +1,9 @@
+# Written by chezmoi: JetBrains Mono Nerd Font Mono when it's installed,
+# otherwise the system's monospace font.
+{{- $font := "monospace" }}
+{{- range list (joinPath .chezmoi.homeDir "Library/Fonts") "/Library/Fonts" (joinPath .chezmoi.homeDir ".fonts") (joinPath .chezmoi.homeDir ".local/share/fonts") "/usr/share/fonts" }}
+{{-   if glob (joinPath . "**/JetBrainsMonoNerdFontMono*") }}
+{{-     $font = "JetBrainsMono Nerd Font Mono" }}
+{{-   end }}
+{{- end }}
+font_family      {{ $font }}
