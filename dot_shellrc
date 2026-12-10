@@ -124,6 +124,10 @@ test -d "$HOME/bin" && export PATH="$HOME/bin:$PATH"
 # Add $HOME/.local/bin to front of PATH (if exists)
 test -d "$HOME/.local/bin" && export PATH="$HOME/.local/bin:$PATH"
 
+# Add $HOME/.docker/bin to the end of PATH (if exists). Docker Desktop keeps its
+# CLI tools there, and otherwise writes this line into shell profiles itself.
+test -d "$HOME/.docker/bin" && export PATH="$PATH:$HOME/.docker/bin"
+
 # ----------------------------------------------------------------------------
 # OPTIONAL: WSL browser (shell-agnostic)
 # ----------------------------------------------------------------------------
