@@ -1,5 +1,7 @@
 # dotfiles
 
+![Better Dotfiles](assets/brand/better-dotfiles-intro.png)
+
 > Setup EVERYTHING with a single command.
 
 ## How this works
