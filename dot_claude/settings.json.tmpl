@@ -135,5 +135,14 @@
   "remoteControlAtStartup": false,
   "agentPushNotifEnabled": true,
   "voiceEnabled": true,
+  {{- /*
+    switchModelsOnFlag: when a safety check flags a request (usually security
+    or biology topics), false makes Claude Code stop and ask: switch to the
+    fallback model, or reword. The cost: where nobody can answer, such as
+    `claude -p` in scripts and subagents, a flagged request fails with an
+    error instead of switching. Unset would switch, maybe asking first; true
+    would switch without telling you. This comment is a chezmoi template
+    comment, so it isn't written to ~/.claude/settings.json.
+  */}}
   "switchModelsOnFlag": false
 }
