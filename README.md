@@ -6,7 +6,6 @@
 
 Heavy customization of tools and environments can feel efficient, but it tends to slow things down on shared or unfamiliar machines.
 These dotfiles aim for minimal customization across all tooling.
-Containers are preferred over local installs to keep environments predictable, reproducible, and controlled.
 
 Supports Debian, Fedora, MacOS, and Windows (`wsl`).
 
