@@ -4,6 +4,12 @@
 
 > Setup EVERYTHING with a single command.
 
+Heavy customization of tools and environments can feel efficient, but it tends to slow things down on shared or unfamiliar machines.
+These dotfiles aim for minimal customization across all tooling.
+Containers are preferred over local installs to keep environments predictable, reproducible, and controlled.
+
+Supports Debian, Fedora, MacOS, and Windows (`wsl`).
+
 ## How this works
 
 [Chezmoi](https://chezmoi.io):
@@ -14,15 +20,6 @@
 [Ansible](https://github.com/ansible/ansible):
 - Run on first init or if applicable ansible files change
 - Install packages, applications, fonts, system configuration (managed outside dotfiles), and more
-
-Supports Debian, Fedora, MacOS, and Windows (`wsl`).
-
-## Philosophy
-
-Heavy customization of tools and environments can feel efficient, but it tends to slow things down on shared or unfamiliar machines.
-These dotfiles aim for minimal customization across all tooling.
-Containers are preferred over local installs to keep environments predictable, reproducible, and controlled.
-
 
 ## Quick start
 
