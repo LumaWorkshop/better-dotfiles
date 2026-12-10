@@ -1,4 +1,4 @@
-# dotfiles
+# better-dotfiles
 
 ![Better Dotfiles](assets/brand/better-dotfiles-intro.png)
 
