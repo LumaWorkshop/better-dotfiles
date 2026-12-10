@@ -37,6 +37,7 @@
           - age  # for git encyption
           - chezmoi
           - fnm
+          - forgejo-cli  # provides fj
           - fzf
           - git
           - git-filter-repo
