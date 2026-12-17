@@ -2,8 +2,8 @@
 
 Use **macOS Voice Control + Superwhisper + Kitty + Claude Code** to work primarily by voice.
 
-> The `hands-free` command automates steps 1 and 2 of this setup on a machine that has
-> already run `hands-free init` — see [`hands-free.md`](hands-free.md).
+> [Luma Vox](https://github.com/LumaWorkshop/luma-vox) automates this setup, including the
+> switching between Voice Control and Superwhisper that the steps below do by hand.
 
 ## 1. Basic Setup
 

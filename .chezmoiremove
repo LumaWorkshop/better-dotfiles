@@ -1,0 +1,6 @@
+# Targets chezmoi deletes from $HOME on apply. Used to retire files this repo
+# once deployed; keep an entry until every machine has applied it.
+
+# hands-free was replaced by Luma Vox (https://github.com/LumaWorkshop/luma-vox)
+.local/bin/hands-free
+.local/share/hands-free
