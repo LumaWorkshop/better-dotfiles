@@ -2,10 +2,7 @@
 
 ![Better Dotfiles](assets/brand/better-dotfiles-intro.png)
 
-> Setup EVERYTHING with a single command.
-
-Heavy customization of tools and environments can feel efficient, but it tends to slow things down on shared or unfamiliar machines.
-These dotfiles aim for minimal customization across all tooling.
+Provision your workstations with one command.
 
 Supports Debian, Fedora, MacOS, and Windows (`wsl`).
 
