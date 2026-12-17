@@ -4,3 +4,6 @@
 # hands-free was replaced by Luma Vox (https://github.com/LumaWorkshop/luma-vox)
 .local/bin/hands-free
 .local/share/hands-free
+
+# statusline.sh was replaced by Luma HUD (https://github.com/LumaWorkshop/luma-hud)
+.claude/statusline.sh
