@@ -2,7 +2,7 @@
 
 ![Better Dotfiles](assets/brand/better-dotfiles-intro.png)
 
-Provision your workstations with one command.
+> Provision your workstations with one command.
 
 Supports Debian, Fedora, MacOS, and Windows (`wsl`).
 
